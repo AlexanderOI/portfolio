@@ -1,0 +1,39 @@
+---
+import { timeline } from "@/data/experience";
+---
+
+<ol class="relative max-w-3xl border-l border-line">
+  {
+    timeline.map((item, i) => (
+      <li class="relative pb-10 pl-8 last:pb-0">
+        <span
+          class:list={[
+            "absolute top-1.5 -left-[7px] size-[13px] rounded-full border-2",
+            i === 0 ? "border-signal bg-signal" : "border-line bg-ink-950",
+          ]}
+          aria-hidden="true"
+        />
+        <p class="font-mono text-xs text-mist">{item.period}</p>
+        <div class="mt-2 flex items-start gap-3">
+          {item.logo && (
+            <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-ink-800">
+              <img
+                src={item.logo}
+                alt=""
+                width="22"
+                height="22"
+                loading="lazy"
+                class="size-[22px] object-contain brightness-0 invert"
+              />
+            </span>
+          )}
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight">{item.title}</h3>
+            <p class="text-sm text-fog/80">{item.place}</p>
+            <p class="mt-1.5 text-sm text-mist">{item.note}</p>
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>

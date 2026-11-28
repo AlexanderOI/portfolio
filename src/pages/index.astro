@@ -1,29 +1,158 @@
 ---
+export const prerender = true;
+
 import Layout from "@/layouts/Layout.astro";
-import AboutMe from "@/components/AboutMe.astro";
-import Projects from "@/components/Projects.astro";
-import Skills from "@/components/Skills.astro";
-import Experience from "@/components/Experience.astro";
+import Hero from "@/components/Hero.astro";
+import FlowSection from "@/components/FlowSection.astro";
+import CaseCard from "@/components/CaseCard.astro";
+import Principles from "@/components/Principles.astro";
+import Timeline from "@/components/Timeline.astro";
+import Stack from "@/components/Stack.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import GitHubIcon from "@/icons/GitHubIcon.astro";
+import LinkedinIcon from "@/icons/LinkedinIcon.astro";
+import { cases } from "@/data/cases";
+import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
+
+const featuredCases = cases.filter((c) => c.featured);
+const otherCases = cases.filter((c) => !c.featured);
 ---
 
 <Layout>
-  <div class="text-center my-24">
-    <img
-      class="w-40 mx-auto mb-10 rounded-full"
-      src="/favicon.webp"
-      alt="profile"
-    />
+  <div class="relative mx-auto max-w-6xl px-5" id="flow">
+    <div class="flow-spine absolute top-[6.5rem] bottom-40 left-[calc(1.25rem+24px)] w-px bg-line max-md:hidden" aria-hidden="true"></div>
 
-    <h1 class="text-5xl text-sky-200">¡Hola!, Soy Alexander OI</h1>
+    <Hero />
 
-    <h2 class="mt-5 text-2xl">Full Stack Developer</h2>
+    <FlowSection
+      id="soluciones"
+      index="01"
+      label="soluciones"
+      title="Problemas que resolví"
+      intro="Algunos de los retos que me tocó enfrentar, qué decidí en cada uno y qué cambió después."
+    >
+      <div class="space-y-6">
+        {featuredCases.map((item) => <CaseCard item={item} />)}
+      </div>
+      <div class="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {otherCases.map((item) => <CaseCard item={item} />)}
+      </div>
+    </FlowSection>
+
+    <FlowSection
+      id="como-trabajo"
+      index="02"
+      label="cómo trabajo"
+      title="Cuatro reglas que repito en cada proyecto"
+    >
+      <Principles />
+    </FlowSection>
+
+    <FlowSection id="trayectoria" index="03" label="trayectoria" title="De dónde vengo">
+      <Timeline />
+    </FlowSection>
+
+    <FlowSection
+      id="stack"
+      index="04"
+      label="stack"
+      title="Tecnologías con las que trabajo"
+    >
+      <Stack />
+    </FlowSection>
+
+    <FlowSection
+      id="proyectos"
+      index="05"
+      label="proyectos"
+      title="Donde pruebo ideas"
+      intro="Proyectos en los que pruebo ideas y aprendo herramientas nuevas."
+    >
+      <div class="space-y-6">
+        {projects.map((project) => <ProjectCard project={project} large />)}
+      </div>
+    </FlowSection>
+
+    <section
+      id="contacto"
+      class="relative scroll-mt-20 pt-20 pb-28 md:pl-16"
+      data-flow-node
+      aria-labelledby="contacto-title"
+    >
+      <span class="flow-node absolute top-[5.1rem] left-[17px] max-md:hidden" aria-hidden="true"></span>
+      <p class="node-label">06 · node.end</p>
+
+      <div class="panel mt-6 overflow-hidden p-8 md:p-12">
+        <h2
+          id="contacto-title"
+          class="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl md:leading-[1.05]"
+        >
+          ¿Tienes una idea? <span class="text-signal">Construyámosla.</span>
+        </h2>
+        <p class="mt-5 max-w-xl text-lg text-mist">
+          Escríbeme y cuéntame qué estás construyendo.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={`mailto:${profile.email}`} class="btn btn-primary">
+            {profile.email}
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <span class="flex size-4 [&_svg]:size-full"><GitHubIcon /></span>
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <span class="flex size-4 [&_svg]:size-full"><LinkedinIcon /></span>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <AboutMe />
-
-  <Experience />
-
-  <Skills />
-
-  <Projects />
 </Layout>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  const setupFlow = () => {
+    cleanup?.();
+    const flow = document.getElementById("flow");
+    const spine = flow?.querySelector<HTMLElement>(".flow-spine");
+    if (!flow || !spine) return;
+
+    const nodes = Array.from(flow.querySelectorAll<HTMLElement>("[data-flow-node]"));
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const rect = spine.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.55;
+      const progress = Math.min(1, Math.max(0, (trigger - rect.top) / rect.height));
+      spine.style.setProperty("--progress", progress.toFixed(4));
+
+      nodes.forEach((node, i) => {
+        const passed = i === 0 || node.getBoundingClientRect().top + 80 < trigger;
+        node.toggleAttribute("data-active", passed);
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    cleanup = () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  };
+
+  document.addEventListener("astro:page-load", setupFlow);
+  document.addEventListener("astro:before-swap", () => cleanup?.());
+</script>

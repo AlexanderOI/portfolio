@@ -1,0 +1,62 @@
+---
+import type { Project } from "@/data/projects";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  project: Project;
+  large?: boolean;
+}
+
+const { project, large = false } = Astro.props;
+const cover = project.images[0]?.src ?? project.logo;
+---
+
+<a
+  href={`/projects/${project.id}`}
+  class:list={[
+    "panel group flex overflow-hidden transition-colors hover:border-signal/60",
+    large ? "flex-col md:flex-row" : "flex-col",
+  ]}
+>
+  <div
+    class:list={[
+      "relative overflow-hidden border-line bg-ink-800",
+      large ? "aspect-[16/10] border-b md:aspect-auto md:w-3/5 md:border-r md:border-b-0" : "aspect-[16/10] border-b",
+    ]}
+  >
+    <img
+      src={cover}
+      alt=""
+      loading="lazy"
+      class="size-full object-cover object-top opacity-85 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+    />
+  </div>
+
+  <div class:list={["flex flex-1 flex-col p-5", large && "md:p-8"]}>
+    <p class="font-mono text-xs text-mist">{large ? "proyecto destacado" : "proyecto"}</p>
+    <h3
+      class:list={["mt-2 font-semibold tracking-tight", large ? "text-2xl md:text-3xl" : "text-xl"]}
+      transition:name={`title-${project.id}`}
+    >
+      {project.name}
+    </h3>
+    <p class="mt-2 text-sm text-pretty leading-relaxed text-mist">
+      {large ? project.description : project.summary}
+    </p>
+
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label="Tecnologías">
+      {
+        project.importantTechnologies.map((name) => (
+          <li class="chip">
+            <TechIcon name={name} />
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+
+    <span class="mt-5 font-mono text-xs text-signal">
+      ver proyecto <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+    </span>
+  </div>
+</a>

@@ -1,0 +1,24 @@
+---
+import { stack } from "@/data/profile";
+import TechIcon from "./TechIcon.astro";
+---
+
+<dl class="panel divide-y divide-line">
+  {
+    stack.map(({ label, items }) => (
+      <div class="grid gap-3 p-5 md:grid-cols-[10rem_1fr] md:items-center md:px-7">
+        <dt class="font-mono text-sm text-mist">{label}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-2">
+            {items.map((item) => (
+              <li class="chip">
+                <TechIcon name={item} />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))
+  }
+</dl>

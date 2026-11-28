@@ -1,0 +1,100 @@
+---
+import type { Case } from "@/data/cases";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+
+const steps = [
+  { key: "problema", text: item.problem, color: "text-mist" },
+  { key: "decisión", text: item.decision, color: "text-amber" },
+  { key: "resultado", text: item.result, color: "text-signal" },
+];
+---
+
+{
+  item.featured ? (
+    <article class="panel overflow-hidden">
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line p-6 md:p-8">
+        <div>
+          <p class="font-mono text-xs text-mist">{item.company}</p>
+          <h3 class="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{item.title}</h3>
+        </div>
+
+        {item.highlight && (
+          <div class="sm:text-right">
+            <p class="flex flex-wrap items-baseline gap-x-3 font-semibold tracking-tight whitespace-nowrap sm:justify-end">
+              <span class="text-3xl text-mist line-through decoration-line decoration-2 md:text-4xl">
+                {item.highlight.from}
+              </span>
+              <span class="text-xl text-amber" aria-hidden="true">→</span>
+              <span class="text-3xl text-signal md:text-4xl">{item.highlight.to}</span>
+            </p>
+            <p class="mt-1 font-mono text-xs text-mist">{item.highlight.caption}</p>
+          </div>
+        )}
+      </div>
+
+      <ol class="grid md:grid-cols-3">
+        {steps.map((step, i) => (
+          <li class="relative border-line p-6 max-md:border-b max-md:last:border-b-0 md:border-r md:p-8 md:last:border-r-0">
+            <p class={`flex items-center gap-2 font-mono text-xs ${step.color}`}>
+              <span class="grid size-5 place-items-center rounded-full border border-current text-[0.65rem]">
+                {i + 1}
+              </span>
+              {step.key}
+            </p>
+            <p class="mt-3 text-pretty leading-relaxed text-fog/90">{step.text}</p>
+            {i < steps.length - 1 && (
+              <span
+                class="absolute top-1/2 -right-3 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-full border border-line bg-ink-950 text-xs text-mist max-md:hidden"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <ul class="flex flex-wrap gap-2 border-t border-line px-6 py-4 md:px-8" aria-label="Tecnologías">
+        {item.stack.map((tech) => (
+          <li class="chip">
+            <TechIcon name={tech} />
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </article>
+  ) : (
+    <article class="panel flex flex-col p-6 transition-colors hover:border-mist/50">
+      <p class="font-mono text-xs text-mist">{item.company}</p>
+      <h3 class="mt-2 text-xl font-semibold tracking-tight">{item.title}</h3>
+
+      <ol class="relative mt-5 flex-1 space-y-4 border-l border-line pl-5">
+        {steps.map((step) => (
+          <li class="relative">
+            <span
+              class={`absolute top-[0.4rem] -left-[1.42rem] size-2 rounded-full bg-current ${step.color}`}
+              aria-hidden="true"
+            />
+            <p class={`font-mono text-[0.7rem] ${step.color}`}>{step.key}</p>
+            <p class="mt-0.5 text-sm text-pretty leading-relaxed text-fog/85">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+        {item.stack.map((tech) => (
+          <li class="chip">
+            <TechIcon name={tech} />
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </article>
+  )
+}

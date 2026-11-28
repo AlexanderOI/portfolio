@@ -1,37 +1,31 @@
-interface Experience {
-  startDate: string;
-  endDate: string;
-  companyName: string;
-  role: string;
-  companyLogo: string;
-  responsibilities: string[];
+export interface TimelineItem {
+  period: string;
+  title: string;
+  place: string;
+  note: string;
+  logo?: string;
 }
 
-export const experiences: Experience[] = [
+export const timeline: TimelineItem[] = [
   {
-    startDate: "08/2025",
-    endDate: "Actualidad",
-    companyName: "CLT – Grupo Banco Continental",
-    role: "Desarrollador Frontend",
-    companyLogo: "/images/experience/clt-logo.svg",
-    responsibilities: [
-      "Desarrollo Frontend con React/Next.js y apoyo en Backend (.NET/NestJS).",
-      "Migración de una Bandeja de Entrada crítica, reduciendo la complejidad del código.",
-      "Reestructuración de lógica hacia el backend para mayor escalabilidad.",
-      "Estandarización de arquitectura y creación de componentes reutilizables."
-    ],
+    period: "08/2025 — 11/2026",
+    title: "Desarrollador frontend",
+    place: "CLT · Grupo Banco Continental",
+    note: "Bandeja de entrada, flujos JBPM, conciliación bancaria, CRM y RRHH.",
+    logo: "/images/experience/clt-logo.svg",
   },
   {
-    startDate: "01/2024",
-    endDate: "08/2025",
-    companyName: "ONNIX – Financiera Paraguayo Japonesa",
-    role: "Desarrollador Full Stack",
-    companyLogo: "/images/experience/onnix-logo.png",
-    responsibilities: [
-      "Desarrollo de aplicaciones web Full Stack.",
-      "Creación de módulos complejos: gestión documental, turnos y fideicomisos.",
-      "Implementación de control de permisos y contabilidad multimoneda.",
-      "Optimización de rendimiento y experiencia de usuario."
-    ],
+    period: "01/2024 — 08/2025",
+    title: "Desarrollador full stack",
+    place: "ONNIX · Financiera Paraguayo Japonesa",
+    note: "Gestión documental, turnos, fideicomisos y el sitio institucional.",
+    logo: "/images/experience/onnix-logo.png",
+  },
+  {
+    period: "2022 — hoy",
+    title: "Ingeniería en Informática",
+    place: "Universidad del Cono Sur de las Américas",
+    note: "Cursando el último semestre.",
+    logo: "/images/experience/ucsa-logo.png",
   },
 ];

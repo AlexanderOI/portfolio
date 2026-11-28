@@ -1,0 +1,121 @@
+---
+import {
+  siAngular,
+  siCss,
+  siDjango,
+  siDocker,
+  siDotnet,
+  siExpress,
+  siGit,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siLaravel,
+  siMongodb,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siOpenjdk,
+  siPhp,
+  siPostgresql,
+  siPython,
+  siQt,
+  siReact,
+  siSocketdotio,
+  siSpringboot,
+  siSqlite,
+  siStyledcomponents,
+  siTailwindcss,
+  siTypescript,
+} from "simple-icons";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = "size-3.5" } = Astro.props;
+
+const brands: Record<string, { path: string }> = {
+  react: siReact,
+  "next.js": siNextdotjs,
+  nextjs: siNextdotjs,
+  angular: siAngular,
+  typescript: siTypescript,
+  javascript: siJavascript,
+  "tailwind css": siTailwindcss,
+  nestjs: siNestjs,
+  "node.js": siNodedotjs,
+  node: siNodedotjs,
+  java: siOpenjdk,
+  "spring boot": siSpringboot,
+  laravel: siLaravel,
+  php: siPhp,
+  postgresql: siPostgresql,
+  postgressql: siPostgresql,
+  mongodb: siMongodb,
+  git: siGit,
+  github: siGithub,
+  docker: siDocker,
+  ".net": siDotnet,
+  python: siPython,
+  pyqt5: siQt,
+  "qt designer": siQt,
+  sqlite: siSqlite,
+  django: siDjango,
+  express: siExpress,
+  socketio: siSocketdotio,
+  "socket.io": siSocketdotio,
+  "styled components": siStyledcomponents,
+  html: siHtml5,
+  css: siCss,
+};
+
+const generic: Record<string, string> = {
+  database:
+    "M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3-3.6-3-8-3-8 1.3-8 3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  pipeline: "M5 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 5h10M6 7l5 10M18 7l-5 10",
+  braces: "M8 4C6 4 6 5 6 7v2c0 1.5-1 3-2.5 3C5 12 6 13.5 6 15v2c0 2 0 3 2 3M16 4c2 0 2 1 2 3v2c0 1.5 1 3 2.5 3-1.5 0-2.5 1.5-2.5 3v2c0 2 0 3-2 3",
+  lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+  bolt: "M13 3L4 14h7l-1 7 9-11h-7z",
+  blocks: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  code: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
+};
+
+const genericByName: Record<string, string> = {
+  oracle: "database",
+  sql: "database",
+  "azure devops": "pipeline",
+  "apis rest": "braces",
+  autenticación: "lock",
+  "roles y permisos": "shield",
+  "tiempo real": "bolt",
+  "arquitectura modular": "blocks",
+};
+
+const key = name.toLowerCase();
+const brand = brands[key];
+const stroke = brand ? undefined : generic[genericByName[key] ?? "code"];
+---
+
+{
+  brand ? (
+    <svg viewBox="0 0 24 24" fill="currentColor" class:list={["shrink-0", className]} aria-hidden="true">
+      <path d={brand.path} />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class:list={["shrink-0", className]}
+      aria-hidden="true"
+    >
+      <path d={stroke} />
+    </svg>
+  )
+}
